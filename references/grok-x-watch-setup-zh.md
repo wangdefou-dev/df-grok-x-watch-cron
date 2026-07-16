@@ -48,10 +48,18 @@ Gateway is running
 cron jobs will fire automatically
 ```
 
-如果还没安装 Hermes，先按官方文档安装：
+如果还没安装 Hermes，先按官方文档安装。官方仓库：<https://github.com/NousResearch/hermes-agent>，文档：<https://hermes-agent.nousresearch.com/docs>。
+
+一键安装脚本（自动装好依赖、克隆仓库、配置 `hermes` 命令）：
 
 ```bash
 curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+```
+
+或用 PyPI 包安装：
+
+```bash
+pip install hermes-agent && hermes
 ```
 
 然后至少配置好 Telegram Gateway，这样定时任务才能把提醒发到 Telegram。
@@ -104,15 +112,27 @@ macOS 推荐安装 Homebrew：
 
 ## 二、安装 Grok CLI
 
-### macOS 推荐安装方式
+xAI 官方 CLI 叫 **Grok Build**，官方页面：<https://x.ai/cli>，文档：<https://docs.x.ai/build>。
 
-当前可通过 Homebrew Cask 安装 xAI 的 Grok Build CLI：
+### 推荐：官方一键安装（macOS / Linux 通用）
+
+```bash
+curl -fsSL https://x.ai/cli/install.sh | bash
+```
+
+Windows（PowerShell）：
+
+```powershell
+irm https://x.ai/cli/install.ps1 | iex
+```
+
+### macOS 备选：Homebrew Cask
 
 ```bash
 brew install --cask grok-build
 ```
 
-安装后检查：
+### 安装后检查
 
 ```bash
 command -v grok
@@ -128,18 +148,7 @@ grok 0.x.x
 Grok Build TUI
 ```
 
-### 如果不是 macOS
-
-请优先看官方页面：
-
-- <https://x.ai/cli>
-
-不同系统的安装包、命令名、登录方式可能会变。安装完成后，只要下面命令能跑通即可：
-
-```bash
-grok --help
-grok --version
-```
+> 注意：社区里有一些同名的非官方 `grok-cli`（npm / 第三方仓库），不是 xAI 官方产品。如果你以前装过，先用 `which grok` 确认跑的是官方 Grok Build。
 
 ---
 
@@ -237,22 +246,32 @@ nano "$HOME/Desktop/x_watchlist.md"
 
 ## 五、安装这个 Skill
 
-把分享包解压到 Hermes skills 目录。
+把 Skill 装进 Hermes skills 目录。推荐直接从 GitHub 克隆。
 
-假设你拿到的是：
+### 方式 A（推荐）：git clone
 
-```text
-grok-x-watch-cron.tar.gz
+```bash
+mkdir -p ~/.hermes/skills/social-media
+git clone https://github.com/wangdefou-dev/df-grok-x-watch-cron.git \
+  ~/.hermes/skills/social-media/grok-x-watch-cron
 ```
 
-执行：
+以后想更新，直接：
+
+```bash
+cd ~/.hermes/skills/social-media/grok-x-watch-cron && git pull
+```
+
+### 方式 B：解压分享包
+
+如果你拿到的是 `grok-x-watch-cron.tar.gz`：
 
 ```bash
 mkdir -p ~/.hermes/skills/social-media
 tar -xzf grok-x-watch-cron.tar.gz -C ~/.hermes/skills/social-media
 ```
 
-检查：
+### 检查
 
 ```bash
 ls ~/.hermes/skills/social-media/grok-x-watch-cron
@@ -264,6 +283,7 @@ ls ~/.hermes/skills/social-media/grok-x-watch-cron
 SKILL.md
 scripts/
 templates/
+references/
 ```
 
 ---
@@ -682,9 +702,10 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 如果朋友已经有 Hermes + Grok CLI，可以直接给他这段：
 
 ```bash
-# 1. 解压 Skill
+# 1. 安装 Skill（从 GitHub 克隆）
 mkdir -p ~/.hermes/skills/social-media
-tar -xzf grok-x-watch-cron.tar.gz -C ~/.hermes/skills/social-media
+git clone https://github.com/wangdefou-dev/df-grok-x-watch-cron.git \
+  ~/.hermes/skills/social-media/grok-x-watch-cron
 
 # 2. 复制脚本
 mkdir -p ~/.hermes/scripts

@@ -21,7 +21,7 @@ X/Twitter 账号名单
 
 ## 快速开始
 
-前提：已安装 [Hermes Agent](https://github.com) + [Grok CLI](https://x.ai/cli)，并配好 Telegram Gateway。
+前提：已安装 [Hermes Agent](https://github.com/NousResearch/hermes-agent)（[文档](https://hermes-agent.nousresearch.com/docs)）+ [Grok Build CLI](https://x.ai/cli)（[文档](https://docs.x.ai/build)），并配好 Telegram Gateway。
 
 ```bash
 # 1. 安装 Skill
